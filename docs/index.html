@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TalChess — Mikhail Tal AI Engine (WebAssembly)</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <section class="board-card">
+      <div class="topbar">
+        <div class="brand">
+          <h1>TalChess</h1>
+          <span class="badge">TalNet WASM + Stockfish 18</span>
+        </div>
+        <div class="wasm-status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Loading WebAssembly models...</span>
+        </div>
+      </div>
+
+      <div class="player-row" id="topPlayer"></div>
+
+      <div class="board-shell">
+        <div id="board"></div>
+        <div id="promo"></div>
+        <div id="overlay">
+          <div class="box">
+            <h2 id="overTitle">Game Over</h2>
+            <p id="overDetail"></p>
+            <button class="primary" id="overNewBtn">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-row" id="bottomPlayer"></div>
+
+      <div class="toolbar">
+        <button class="primary" id="newBtn">New Game</button>
+        <button id="undoBtn">Undo</button>
+        <button id="flipBtn">Flip</button>
+        <button id="copyPgnBtn">Copy PGN</button>
+      </div>
+    </section>
+
+    <aside class="side-card">
+      <div>
+        <div class="section-label">Game Setup</div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Play as</span></div>
+          <div class="seg" id="colorSeg">
+            <button data-v="w" class="on">White</button>
+            <button data-v="b">Black</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Think Time</span></div>
+          <div class="seg" id="thinkSeg">
+            <button data-v="350">Fast</button>
+            <button data-v="600" class="on">Normal</button>
+            <button data-v="1200">Deep</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Mikhail Tal Personality</div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Tal Style (SF18 &harr; Riga Magician)</span>
+            <strong id="styleVal">85</strong>
+          </div>
+          <input type="range" id="talStyle" min="0" max="100" value="85" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Sacrifice Budget</span>
+            <strong id="lossVal">90 cp</strong>
+          </div>
+          <input type="range" id="maxLoss" min="0" max="180" step="10" value="90" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Strength</span>
+            <select id="skillElo">
+              <option value="">Full GM Strength</option>
+              <option value="2400">Master (~2400)</option>
+              <option value="2000">Club Strong (~2000)</option>
+              <option value="1700">Intermediate (~1700)</option>
+              <option value="1400">Casual (~1400)</option>
+            </select>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="useBook" checked />
+          Use Mikhail Tal Opening Book (1,654 lines)
+        </label>
+      </div>
+
+      <div>
+        <div class="section-label">Live WASM Telemetry</div>
+        <div class="telemetry-box">
+          <div class="telemetry-main" id="telemetryMain">Loading models...</div>
+          <div class="telemetry-sub" id="telemetrySub"></div>
+          <div class="tags" id="telemetryTags"></div>
+          <table class="cand-table" id="candTable" style="display:none;">
+            <thead>
+              <tr><th>Move</th><th>SF18</th><th>Tal%</th><th>Score</th><th>Note</th></tr>
+            </thead>
+            <tbody id="candBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Moves &amp; Position</div>
+        <div class="moves-box" id="movesBox">—</div>
+        <div class="fen-row" style="margin-top:8px;">
+          <input type="text" id="fenInput" spellcheck="false" aria-label="FEN" />
+          <button id="loadFenBtn">Load FEN</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    Runs 100% locally in your browser via WebAssembly — <strong>TalPolicyNet</strong> (477K-param SE-ResNet in 25 KB Rust WASM, trained on 2,431 Mikhail Tal games &amp; 320K attacking-GM moves) + <strong>Stockfish 18 NNUE WASM</strong>.
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/atulpatildbz/tal-chess" target="_blank" rel="noopener">GitHub Repo</a>
+    &nbsp;&middot;&nbsp;
+    Pieces: cburnett (GPLv2+, Lichess).
+  </footer>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

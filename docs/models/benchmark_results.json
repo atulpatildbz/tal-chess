@@ -1,0 +1,54 @@
+{
+  "unseen_tal_agreement": {
+    "n": 477,
+    "stockfish_top1": 0.5786163522012578,
+    "tal_policy_top1": 0.4444444444444444,
+    "hybrid_reranker_top1": 0.6016771488469602,
+    "hybrid_reranker_top2": 0.8092243186582809,
+    "sampled_positions": 500,
+    "tal_in_top8_rate": 0.954,
+    "seconds": 22.3
+  },
+  "live_match": {
+    "games": 12,
+    "depth": 9,
+    "tal_score": {
+      "wins": 0,
+      "draws": 7,
+      "losses": 5
+    },
+    "tal_rates_pct": {
+      "sacrifices": 23.02,
+      "king_attacks": 8.44,
+      "checks": 11.13,
+      "forward_pushes": 20.84,
+      "queen_trades": 0.51
+    },
+    "sf_rates_pct": {
+      "sacrifices": 13.9,
+      "king_attacks": 12.5,
+      "checks": 16.58,
+      "forward_pushes": 24.87,
+      "queen_trades": 0.77
+    },
+    "raw_counts": {
+      "tal": {
+        "moves": 782,
+        "checks": 87,
+        "sacrifices": 180,
+        "king_atk_moves": 66,
+        "queen_trades": 4,
+        "forward_moves": 163
+      },
+      "sf": {
+        "moves": 784,
+        "checks": 130,
+        "sacrifices": 109,
+        "king_atk_moves": 98,
+        "queen_trades": 6,
+        "forward_moves": 195
+      }
+    },
+    "seconds": 21.1
+  }
+}

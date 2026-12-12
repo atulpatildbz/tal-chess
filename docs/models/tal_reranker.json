@@ -1,0 +1,51 @@
+{
+  "feature_names": [
+    "eval_loss_pawns",
+    "is_sf_best",
+    "sf_rank_inv",
+    "wdl_win",
+    "wdl_sharpness",
+    "tal_log_prob",
+    "tal_prob",
+    "is_check",
+    "is_capture",
+    "material_sac",
+    "king_attack_delta",
+    "piece_forward",
+    "is_queen_trade",
+    "creates_threat",
+    "opp_difficulty"
+  ],
+  "weights": {
+    "eval_loss_pawns": -1.76853,
+    "is_sf_best": 0.10683,
+    "sf_rank_inv": 0.98742,
+    "wdl_win": 0.12364,
+    "wdl_sharpness": 0.00077,
+    "tal_log_prob": 0.46412,
+    "tal_prob": 0.55139,
+    "is_check": -0.09367,
+    "is_capture": -0.17936,
+    "material_sac": 0.00717,
+    "king_attack_delta": 0.08435,
+    "piece_forward": 0.05168,
+    "is_queen_trade": -0.08765,
+    "creates_threat": 0.22486,
+    "opp_difficulty": 0.01232
+  },
+  "l2_reg": 0.01,
+  "fit_metrics": {
+    "n": 1526,
+    "stockfish_top1": 0.5799475753604194,
+    "tal_policy_top1": 0.4849279161205767,
+    "hybrid_reranker_top1": 0.6422018348623854,
+    "hybrid_reranker_top2": 0.8138925294888598
+  },
+  "val_metrics": {
+    "n": 754,
+    "stockfish_top1": 0.5848806366047745,
+    "tal_policy_top1": 0.473474801061008,
+    "hybrid_reranker_top1": 0.616710875331565,
+    "hybrid_reranker_top2": 0.7970822281167109
+  }
+}
